@@ -197,6 +197,17 @@ main.bc{max-width:none;margin:0;padding:0}
 </section>
 
 
+<section style="display: flex; flex-wrap: wrap; gap: 40px 64px; padding: clamp(56px, 8vw, 104px) 0">
+<h2 style="flex: 1 1 260px; max-width: 360px; margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">How it works</h2>
+<div style="flex: 999 1 520px; min-width: 0; max-width: 660px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">The microphones</h3><p style="margin: 0; font-size: 21px; line-height: 1.5">People around the world have set up BirdWeather and BirdNET-Pi stations in their backyards, gardens and research sites. They record the sound around them all day.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">The AI that names the birds</h3><p style="margin: 0; font-size: 21px; line-height: 1.5">Each station runs BirdNET, an AI model developed by the Cornell Lab of Ornithology and Chemnitz University of Technology. It listens to each recording and predicts which bird is singing, with a confidence score. The name printed on each letter is that prediction, not a certainty.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">The data</h3><p style="margin: 0; font-size: 21px; line-height: 1.5">BirdWeather gathers these detections in an open API. My program asks it which birds have just been heard in the part of the world where the sun is rising, and receives the species, the confidence, the time, the station's coordinates and the recording.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">The program</h3><p style="margin: 0; font-size: 21px; line-height: 1.5">A Raspberry Pi calculates where the terminator, the line between night and day, is crossing at that moment. It looks for birds heard within forty-five minutes of sunrise, keeps only those identified with at least 60% confidence and a clear recording, and avoids repeating the same species within fifteen minutes. It prepares the song for a phone line and generates the operator's voice with Piper, an offline speech synthesizer. Then it composes the letter: a portrait from an old naturalist's plate, the bird's name, the place, how many minutes before or after sunrise it sang, and a QR code.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">The machine</h3><p style="margin: 0; font-size: 21px; line-height: 1.5">An Arduino with a telephone chip, called a SLIC, makes the fax ring like a real call. A USB modem sends the song and the operator's voice through the phone line, and then sends the letter as a fax. A switch on the box turns the system on and off, and a light shows when it is listening.</p></div>
+</div>
+</section>
+
 <section style="padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
 <h2 style="margin: 0; font-weight: 400; font-style: italic; font-size: 30px; letter-spacing: 0">Some of the birds that have called</h2>
@@ -345,16 +356,6 @@ main.bc{max-width:none;margin:0;padding:0}
 </figure>
 
 </div>
-</section>
-
-<section style="display: flex; flex-wrap: wrap; gap: 40px 64px; padding: clamp(56px, 8vw, 104px) 0">
-<div style="flex: 1 1 220px; font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52; letter-spacing: 0.04em">How it works</div>
-<ol style="flex: 999 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px 40px">
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52">01</span><span style="font-size: 19px; line-height: 1.5">A program follows the sunrise and asks BirdWeather for birds heard within 45 minutes of their own dawn.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52">02</span><span style="font-size: 19px; line-height: 1.5">When it finds one that can be heard over a phone line, the fax rings three times.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52">03</span><span style="font-size: 19px; line-height: 1.5">Whoever answers hears the bird twice, then an operator tells them where it is calling from.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #5E5A52">04</span><span style="font-size: 19px; line-height: 1.5">If they stay on the line, the fax prints their letter. If nobody answers, the bird flies on.</span></li>
-</ol>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; gap: 40px 64px; padding: clamp(56px, 8vw, 104px) 0; align-items: center">
