@@ -604,10 +604,11 @@ function render(){
     h+='</div></div>';
   }
   // nav prev/next dentro de proyectos
-  const i=ORDER.indexOf(id), prev=ORDER[(i-1+ORDER.length)%ORDER.length], next=ORDER[(i+1)%ORDER.length];
+  const NAV=['birdcall'].concat(ORDER), i=NAV.indexOf(id), prev=NAV[(i-1+NAV.length)%NAV.length], next=NAV[(i+1)%NAV.length];
   h+='<div class="foot">';
-  h+='<a href="obra-'+prev+'.html">← '+(TITLE_EN[prev]?'<span class="tes">'+esc(OBRAS[prev].title)+'</span><span class="ten">'+esc(TITLE_EN[prev])+'</span>':esc(OBRAS[prev].title))+'</a>';
-  h+='<a href="obra-'+next+'.html">'+(TITLE_EN[next]?'<span class="tes">'+esc(OBRAS[next].title)+'</span><span class="ten">'+esc(TITLE_EN[next])+'</span>':esc(OBRAS[next].title))+' →</a>';
+  const LNK=x=>x==='birdcall'?'birdcall':'obra-'+x+'.html', TT=x=>x==='birdcall'?'BirdCall':OBRAS[x].title;
+  h+='<a href="'+LNK(prev)+'">← '+(TITLE_EN[prev]?'<span class="tes">'+esc(TT(prev))+'</span><span class="ten">'+esc(TITLE_EN[prev])+'</span>':esc(TT(prev)))+'</a>';
+  h+='<a href="'+LNK(next)+'">'+(TITLE_EN[next]?'<span class="tes">'+esc(TT(next))+'</span><span class="ten">'+esc(TITLE_EN[next])+'</span>':esc(TT(next)))+' →</a>';
   h+='</div>';
   document.getElementById('main').innerHTML=h;
   applyLang(currentLang);
