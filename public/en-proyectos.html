@@ -135,7 +135,7 @@
 
 <script>
 const PROJ = [
-  {id:"birdcall", name:"BirdCall", en:"", year:"2026", href:"birdcall"},
+  {id:"birdcall", name:"BirdCall", en:"", year:"2026", href:"birdcall-es"},
   {id:"convey", name:"Convey me", en:"", year:"2026"},
   {id:"reflejo", name:"Reflejo Abierto", en:"Open Reflection", year:"2025"},
   {id:"orilla", name:"Orilla", en:"Shore", year:"2025"},
@@ -160,10 +160,10 @@ const EN=document.documentElement.lang==='en';
 function nombre(p){ return p.en?'<span class="tes">'+esc(p.name)+'</span><span class="ten">'+esc(p.en)+'<span class="orig"> ('+esc(p.name)+')</span></span>':esc(p.name); }
 function altDe(p){ return esc((EN&&p.en)||p.name)+' ('+esc(p.year)+'), '+(EN?'work by Chilean artist Sofía Bernasconi':'obra de la artista chilena Sofía Bernasconi'); }
 document.getElementById('tiles').innerHTML = PROJ.slice(0,6).map(function(p){
-  return '<a class="tile" href="'+(p.href||('obra-'+p.id+'.html'))+'"><span class="sq"><img src="assets/'+MAIN[p.id]+'" alt="'+altDe(p)+'"'+(SQPOS[p.id]?' style="object-position:'+SQPOS[p.id]+'"':'')+' loading="lazy"></span><span class="tc"><span class="n">'+nombre(p)+'</span><span class="y">'+esc(p.year)+'</span></span></a>';
+  return '<a class="tile" href="'+(p.href?(EN?p.href:p.href+'-es'):('obra-'+p.id+'.html'))+'"><span class="sq"><img src="assets/'+MAIN[p.id]+'" alt="'+altDe(p)+'"'+(SQPOS[p.id]?' style="object-position:'+SQPOS[p.id]+'"':'')+' loading="lazy"></span><span class="tc"><span class="n">'+nombre(p)+'</span><span class="y">'+esc(p.year)+'</span></span></a>';
 }).join('');
 document.getElementById('list').innerHTML = PROJ.slice(6).map(function(p){
-  return '<a class="row" href="'+(p.href||('obra-'+p.id+'.html'))+'"><span class="n">'+nombre(p)+'</span><span class="y">'+esc(p.year)+'</span></a>';
+  return '<a class="row" href="'+(p.href?(EN?p.href:p.href+'-es'):('obra-'+p.id+'.html'))+'"><span class="n">'+nombre(p)+'</span><span class="y">'+esc(p.year)+'</span></a>';
 }).join('');
 
 
