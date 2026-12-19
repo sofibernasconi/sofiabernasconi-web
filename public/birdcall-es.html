@@ -115,11 +115,13 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-data{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.02em;color:#5E5A52;margin-top:6px;white-space:pre-wrap}
 .bc-cred{font-family:'Space Mono',monospace;font-size:10.5px;color:#9A968E;line-height:1.5;margin-top:2px}
 .bc-more{display:none}
-@media(max-width:700px){.bc-card.bc-off{display:none}.bc-more{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:136px}
-.bc-more button{flex:0 0 52px;height:52px;border:1px solid #1A1A18;border-radius:50%;background:#fff;color:#1A1A18;font-size:22px;line-height:1;cursor:pointer;font-family:'Space Mono',monospace}
+@media(max-width:700px){.bc-card.bc-off{display:none}.bc-more{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 22px;background:transparent;border:0;box-shadow:none}
+.bc-more .bc-mtxt{text-align:center;font-size:18px;line-height:1.3;color:#5E5A52}
+.bc-more .bc-mrow{display:flex;align-items:center;justify-content:center;gap:22px}
+.bc-more button{width:54px;height:54px;border:1px solid #1A1A18;border-radius:50%;background:#fff;color:#1A1A18;font-size:22px;line-height:1;cursor:pointer;font-family:'Space Mono',monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bc-more button:disabled{opacity:.25;cursor:default}
-.bc-more .bc-mtxt{flex:1;text-align:center;font-size:19px;line-height:1.3}
-.bc-more .bc-mcount{display:block;margin-top:8px;font-family:'Space Mono',monospace;font-size:11.5px;color:#5E5A52}}
+.bc-more .bc-mcount{min-width:64px;text-align:center;font-family:'Space Mono',monospace;font-size:13px;color:#5E5A52}
+.bc-grid{min-height:0}}
 .bc-empty .bc-art{border:1px dashed #C8C8C4}
 .bc-empty .bc-art span{font-family:'Space Mono',monospace;font-size:11.5px;color:#C82E24;text-align:center;padding:0 10px}
 .bc-credits{align-items:center}
@@ -199,20 +201,19 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 <script>
 (function(){
   var grid=document.querySelector('.bc-grid'); if(!grid) return;
-  var cards=[].slice.call(grid.querySelectorAll('figure.bc-card')), PER=3, page=0;
+  var cards=[].slice.call(grid.querySelectorAll('figure.bc-card')), PER=1, page=0;
   var nav=document.createElement('figure'); nav.className='bc-card bc-more';
-  nav.innerHTML='<button type="button" class="bc-prev" aria-label="Aves anteriores">←</button><div class="bc-mtxt">Toca las flechas para ver más aves<span class="bc-mcount"></span></div><button type="button" class="bc-next" aria-label="Más aves">→</button>';
+  nav.innerHTML='<div class="bc-mtxt">Toca las flechas para ver más aves</div><div class="bc-mrow"><button type="button" class="bc-prev" aria-label="Aves anteriores">←</button><span class="bc-mcount"></span><button type="button" class="bc-next" aria-label="Más aves">→</button></div>';
   grid.appendChild(nav);
   var mq=window.matchMedia('(max-width:700px)'), pages=Math.ceil(cards.length/PER);
   function show(){
     cards.forEach(function(c,i){ c.classList.toggle('bc-off', mq.matches && Math.floor(i/PER)!==page); });
-    var a=page*PER+1, b=Math.min(cards.length,(page+1)*PER);
-    nav.querySelector('.bc-mcount').textContent=a+'–'+b+' de '+cards.length;
+    nav.querySelector('.bc-mcount').textContent=(page+1)+' / '+cards.length;
     nav.querySelector('.bc-prev').disabled=page===0;
     nav.querySelector('.bc-next').disabled=page>=pages-1;
   }
-  nav.querySelector('.bc-prev').addEventListener('click',function(){ if(page>0){page--;show();} });
-  nav.querySelector('.bc-next').addEventListener('click',function(){ if(page<pages-1){page++;show();} });
+  nav.querySelector('.bc-prev').addEventListener('click',function(e){ e.stopPropagation(); if(page>0){page--;show();} });
+  nav.querySelector('.bc-next').addEventListener('click',function(e){ e.stopPropagation(); if(page<pages-1){page++;show();} });
   if(mq.addEventListener) mq.addEventListener('change',show); show();
 })();
 </script>
