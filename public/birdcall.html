@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-alt="birdcall-es.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,8 @@
 <meta property="og:description" content="Live audio of real birds, singing right now wherever the sun is rising. An old fax machine rings. If you pick up, you hear one of them. Either way, the fax prints its letter.">
 <meta property="og:image" content="https://sofiabernasconi.com/assets/birdcall/birdcall-animation-poster.jpg">
 <meta property="og:url" content="https://sofiabernasconi.com/birdcall">
+<link rel="alternate" hreflang="en" href="https://sofiabernasconi.com/birdcall">
+<link rel="alternate" hreflang="es" href="https://sofiabernasconi.com/birdcall-es">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Sofía Bernasconi Le Roy">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -123,6 +125,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:32px 0 48px;border-top:1px solid #ECECE9;font-family:'Space Mono',monospace;font-size:13px}
 @media(max-width:700px){.bc-art img{max-width:104px;max-height:104px}.bc-row{grid-template-columns:96px 1fr 84px}.bc-card{gap:16px;padding:14px}.bc-art{flex-basis:104px;height:104px}.bc-name{font-size:21px}.bc-ill{margin-left:0}}
 </style>
+<script>/*idioma-fijo*/(function(){var d=document.documentElement,f=d.getAttribute('data-lang'),alt=d.getAttribute('data-alt');if(!f)return;var q=new URLSearchParams(location.search).get('lang');if(q&&q!==f&&alt){location.replace(alt+location.hash);return;}try{localStorage.setItem('lang',f)}catch(e){}document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#lang span');if(s&&alt&&s.getAttribute('data-l')!==f){e.preventDefault();e.stopImmediatePropagation();location.href=alt+(location.hash||'');}},true);})();</script>
 </head>
 <body class="en">
 
@@ -133,6 +136,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
     <a href="en-prensa.html" data-es="Prensa" data-en="Press">Press</a>
     <a href="en-contacto.html" data-es="Contacto" data-en="Contact">Contact</a>
   </nav>
+  <div id="lang"><span data-l="es">ES</span> / <span data-l="en" class="on">EN</span></div>
 
   <main class="bc">
 <div class="bc-wrap">
@@ -184,7 +188,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 <div class="bc-crs"><div class="bc-cr"><div class="bc-k">Materials</div><div>Brother FAX-275, Raspberry Pi, Arduino, telephone line simulator (SLIC), USB modem, thermal paper.</div></div><div class="bc-cr"><div class="bc-k">Live data</div><div><a href="https://www.birdweather.com">BirdWeather</a> (Scribe Labs), and the people who run each listening station.</div></div><div class="bc-cr"><div class="bc-k">Species identification</div><div><a href="https://birdnet.cornell.edu">BirdNET</a>, by the K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology.<br><span class="bc-cite">Kahl, S., Wood, C. M., Eibl, M. &amp; Klinck, H. (2021). BirdNET: A deep learning solution for avian diversity monitoring. <i>Ecological Informatics</i>, 61, 101236.</span></div></div><div class="bc-cr"><div class="bc-k">Illustrations</div><div>Historical plates by various artists, cut out by <a href="https://fugleramme.arnegiacomo.dev">Fugleramme</a> (CC BY-SA 4.0), and public-domain or Creative Commons plates from Wikimedia Commons.</div></div><div class="bc-cr"><div class="bc-k">Voice</div><div>Piper, hfc_female voice (CC BY-NC-SA 4.0).</div></div><div class="bc-cr"><div class="bc-k">Animation</div><div>Map data: Natural Earth. The stations and birds in the animation are illustrative.</div></div><div class="bc-cr"><div class="bc-k">Made for</div><div>Time (ITPG-GT 2040), an NYU Tisch ITP course taught by Jeffrey Feddersen.</div></div><div class="bc-cr"><div class="bc-k">Shown at</div><div>ITP Winter Show 2026, NYU.</div></div></div>
 </section>
 
-<div class="bc-pn"><a href="obra-artwork.html"><span class="tes">← Artwork para álbumes de música</span><span class="ten">← Artwork for music albums</span></a><a href="obra-convey.html">Convey me →</a></div>
+<div class="bc-pn"><a href="en-obra-artwork.html"><span class="tes">← Artwork para álbumes de música</span><span class="ten">← Artwork for music albums</span></a><a href="en-obra-convey.html">Convey me →</a></div>
 <footer class="bc-foot"><div>BirdCall · It's always dawning somewhere</div><a href="https://sofiabernasconi.com">sofiabernasconi.com</a></footer>
 </div>
 </main>
