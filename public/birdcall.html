@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BirdCall — It's always dawning somewhere · Sofía Bernasconi</title>
-<meta name="description" content="BirdCall — an old fax machine rings. If you pick up, a bird is on the line, singing at its sunrise somewhere in the world. Either way, the fax prints its letter. Sofía Bernasconi, 2026.">
+<meta name="description" content="BirdCall — live audio of real birds, singing right now wherever the sun is rising. An old fax machine rings. If you pick up, you hear one of them. Either way, the fax prints its letter. Sofía Bernasconi, 2026.">
 <meta property="og:title" content="BirdCall — It's always dawning somewhere">
-<meta property="og:description" content="An old fax machine rings. If you pick up, a bird is on the line, singing at its sunrise somewhere in the world. Either way, the fax prints its letter.">
+<meta property="og:description" content="Live audio of real birds, singing right now wherever the sun is rising. An old fax machine rings. If you pick up, you hear one of them. Either way, the fax prints its letter.">
 <meta property="og:image" content="https://sofiabernasconi.com/assets/birdcall/birdcall-animation-poster.jpg">
 <meta property="og:url" content="https://sofiabernasconi.com/birdcall">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,7 +61,7 @@
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>/* BirdCall */
 body{background:#fff}
 main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond',Garamond,Georgia,serif}
@@ -72,6 +72,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-head{padding:clamp(40px,6vw,80px) 0 clamp(32px,4vw,48px);display:flex;flex-direction:column;gap:10px}
 .bc-eyebrow{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.32em}
 .bc-head h1{font-weight:400;font-style:italic;font-size:clamp(40px,5.4vw,68px);line-height:1.05;margin:0}
+.bc-lede strong{font-weight:600}
 .bc-lede{font-size:clamp(22px,2.4vw,30px);line-height:1.3;max-width:680px;margin:18px 0 0}
 .bc-meta{font-family:'Space Mono',monospace;font-size:12.5px;color:#5E5A52;margin-top:14px}
 .bc-film{margin:0 0 clamp(40px,6vw,80px)}
@@ -95,6 +96,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-chart figcaption{margin-top:10px;color:#5E5A52;font-size:12px;line-height:1.55}
 .bc-steps{flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px 40px}
 .bc-step{display:flex;flex-direction:column;gap:10px}
+.bc-step p.bc-do{font-size:24px;line-height:1.25;font-weight:500}
 .bc-step p{margin:0;font-size:19px;line-height:1.5}
 .bc-birds{display:block}.bc-birds .bc-birdhead{margin-bottom:40px}
 .bc-birdhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
@@ -139,7 +141,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 <header class="bc-head">
 <div class="bc-eyebrow">BIRDCALL</div>
 <h1>It's always dawning somewhere</h1>
-<p class="bc-lede">An old fax machine rings. If you pick up, a bird is on the line, singing at its sunrise somewhere in the world. Either way, the fax prints its letter.</p>
+<p class="bc-lede"><strong>Live audio of real birds, singing right now wherever the sun is rising.</strong> An old fax machine rings. If you pick up, you hear one of them. Either way, the fax prints its letter.</p>
 <div class="bc-meta">Sofía Bernasconi · 2026 · fax, Raspberry Pi, Arduino, live bird recordings</div>
 </header>
 
@@ -160,6 +162,11 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 <figcaption>Active BirdWeather stations by continent, last 7 days. One dot ≈ 50 stations. Source: BirdWeather API, 14 December 2026.</figcaption>
 </figure>
 </div>
+</section>
+
+<section class="bc-sec">
+<div class="bc-side"><div class="bc-k">How to use</div></div>
+<div class="bc-steps"><div class="bc-step"><div class="bc-k">1</div><p class="bc-do">Wait for the phone to ring.</p><p>You don’t need to press any button. Just wait for your BirdCall.</p></div><div class="bc-step"><div class="bc-k">2</div><p class="bc-do">Pick up and listen.</p><p>The bird is singing in real time, in a place where the sun is rising right now.</p></div><div class="bc-step"><div class="bc-k">3</div><p class="bc-do">Stay on the line until the paper starts printing.</p><p>Your letter comes after the song.</p></div><div class="bc-step"><div class="bc-k">4</div><p class="bc-do">Take your letter with you.</p><p>If nobody picks up the call, the letter prints anyway: the trace of a bird that sang to the sunrise somewhere on Earth.</p></div></div>
 </section>
 
 <section class="bc-sec">
