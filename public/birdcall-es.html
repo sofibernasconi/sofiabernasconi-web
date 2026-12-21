@@ -124,6 +124,10 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-grid{min-height:0}}
 .bc-empty .bc-art{border:1px dashed #C8C8C4}
 .bc-empty .bc-art span{font-family:'Space Mono',monospace;font-size:11.5px;color:#C82E24;text-align:center;padding:0 10px}
+.bc-photos{display:grid;grid-template-columns:3fr 4fr;grid-template-rows:auto auto;gap:clamp(12px,2vw,24px);padding:0 0 clamp(48px,7vw,96px)}
+.bc-photos img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.bc-photos img.bc-tall{grid-row:1/3;aspect-ratio:auto;height:0;min-height:100%}
+@media(max-width:700px){.bc-photos{grid-template-columns:1fr}.bc-photos img.bc-tall{grid-row:auto;height:auto;min-height:0}}
 .bc-credits{align-items:center}
 .bc-credits>img{flex:1 1 300px;min-width:0;width:100%;max-width:440px;aspect-ratio:2/3;object-fit:cover}
 .bc-crs{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px;font-family:'Space Mono',monospace;font-size:13px;line-height:1.7}
@@ -183,6 +187,8 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 </figure>
 </div>
 </section>
+
+<div class="bc-photos"><img class="bc-tall" loading="lazy" src="/assets/birdcall/birdcall-instalacion.jpg" alt="BirdCall instalada en una columna de acero negro en una galería: un fax beige sobre un soporte de madera bajo una lámpara, dos paneles impresos arriba y cientos de cartas de fax con dibujos de aves repartidas por el suelo."><img src="/assets/birdcall/birdcall-fax-frente.jpg" loading="lazy" alt="Un fax Brother beige y una pequeña caja azul sobre un soporte de madera atornillado a una columna de acero negro."><img src="/assets/birdcall/birdcall-fax-detalle.jpg" loading="lazy" alt="Vista cercana del fax beige, con el cable en espiral del auricular colgando por el borde del soporte de madera."></div>
 
 <section class="bc-sec">
 <div class="bc-side"><div class="bc-k">Cómo usarlo</div></div>
