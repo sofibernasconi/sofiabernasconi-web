@@ -18,7 +18,7 @@ SITIO = 'https://sofiabernasconi.com'
 ALTS = {k: v for k, v in json.loads((RAIZ / 'tools' / 'alts.json').read_text('utf8')).items() if not k.startswith('_')}
 
 IMG = re.compile(r'<img\b[^>]*>')
-SRC = re.compile(r'\bsrc="assets/([^"/]+)"')
+SRC = re.compile(r'\bsrc="assets/(?:birdcall/)?([^"/]+)"')  # birdcall photos live in a subfolder
 ALT = re.compile(r'\balt="[^"]*"')
 
 

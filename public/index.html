@@ -102,22 +102,22 @@
   .proj .comp img:nth-child(5){max-height:42vh;max-width:31%;margin-top:2vh}
   body.menu-on .proj .comp img{opacity:1}
   /* Reflejo Abierto (2ª) — layout anterior: 1ª grande + resto parejo */
-  .proj:nth-child(2) .comp{align-items:center}
-  .proj:nth-child(2) .comp img{max-height:54vh;max-width:44%;margin-top:0}
-  .proj:nth-child(2) .comp img:nth-child(1){max-height:66vh;max-width:56%;margin-top:0}
+  .proj[data-id="reflejo"] .comp{align-items:center}
+  .proj[data-id="reflejo"] .comp img{max-height:54vh;max-width:44%;margin-top:0}
+  .proj[data-id="reflejo"] .comp img:nth-child(1){max-height:66vh;max-width:56%;margin-top:0}
   /* Tensiones (5ª) — distribución más suelta y variada */
-  .proj:nth-child(5) .comp{gap:3vh 2.5%}
-  .proj:nth-child(5) .comp img{max-height:40vh;max-width:30%}
-  .proj:nth-child(5) .comp img:nth-child(1){max-height:58vh;max-width:42%;margin-top:4vh}
-  .proj:nth-child(5) .comp img:nth-child(2){max-height:30vh;max-width:22%;margin-top:0}
-  .proj:nth-child(5) .comp img:nth-child(3){max-height:44vh;max-width:33%;margin-top:12vh}
-  .proj:nth-child(5) .comp img:nth-child(4){max-height:34vh;max-width:26%;margin-top:1vh}
-  .proj:nth-child(5) .comp img:nth-child(5){max-height:26vh;max-width:20%;margin-top:10vh}
+  .proj[data-id="tensiones"] .comp{gap:3vh 2.5%}
+  .proj[data-id="tensiones"] .comp img{max-height:40vh;max-width:30%}
+  .proj[data-id="tensiones"] .comp img:nth-child(1){max-height:58vh;max-width:42%;margin-top:4vh}
+  .proj[data-id="tensiones"] .comp img:nth-child(2){max-height:30vh;max-width:22%;margin-top:0}
+  .proj[data-id="tensiones"] .comp img:nth-child(3){max-height:44vh;max-width:33%;margin-top:12vh}
+  .proj[data-id="tensiones"] .comp img:nth-child(4){max-height:34vh;max-width:26%;margin-top:1vh}
+  .proj[data-id="tensiones"] .comp img:nth-child(5){max-height:26vh;max-width:20%;margin-top:10vh}
   /* Convey me (1ª) — foto principal la más grande de todas (obra protagonista) */
-  .proj:nth-child(1) .comp img:nth-child(1){max-height:72vh;max-width:74%}
+  .proj[data-id="convey"] .comp img:nth-child(1){max-height:72vh;max-width:74%}
   /* computador: más aire entre las fotos en todos los proyectos (como en Convey me) */
   @media(min-width:701px){
-    .proj .comp,.proj:nth-child(5) .comp{row-gap:7vh;column-gap:5%}
+    .proj .comp,.proj[data-id="tensiones"] .comp{row-gap:7vh;column-gap:5%}
     .proj{padding-bottom:16vh}
     .proj{padding-left:0;padding-right:0}   /* collage sin margen: las fotos de los costados llegan al borde de la pantalla */
     #gallery{overflow-x:clip}
@@ -126,17 +126,17 @@
      Todas las fotos son 16:9, así que se juega con tamaños y desfases verticales:
      foto principal grande, dos en diagonal, dos más chicas y cierra la vista completa de la instalación. */
   @media(min-width:701px){
-    .proj:nth-child(1) .comp{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.2vw;row-gap:7vh;align-items:start;transform:none}
-    .proj:nth-child(1) .comp img{width:100%;max-width:none;max-height:none;margin:0}
-    .proj:nth-child(1) .comp img:nth-child(1){grid-column:4 / 13;max-width:none;max-height:none}
-    .proj:nth-child(1) .comp img:nth-child(2){grid-column:1 / 7}
-    .proj:nth-child(1) .comp img:nth-child(3){grid-column:8 / 13;margin-top:14vh}
-    .proj:nth-child(1) .comp img:nth-child(4){grid-column:1 / 6;margin-top:-4vh}
-    .proj:nth-child(1) .comp img:nth-child(5){grid-column:8 / 13;margin-top:10vh}
-    .proj:nth-child(1) .comp img:nth-child(6){grid-column:1 / 9;margin-top:2vh}
+    .proj[data-id="convey"] .comp{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.2vw;row-gap:7vh;align-items:start;transform:none}
+    .proj[data-id="convey"] .comp img{width:100%;max-width:none;max-height:none;margin:0}
+    .proj[data-id="convey"] .comp img:nth-child(1){grid-column:4 / 13;max-width:none;max-height:none}
+    .proj[data-id="convey"] .comp img:nth-child(2){grid-column:1 / 7}
+    .proj[data-id="convey"] .comp img:nth-child(3){grid-column:8 / 13;margin-top:14vh}
+    .proj[data-id="convey"] .comp img:nth-child(4){grid-column:1 / 6;margin-top:-4vh}
+    .proj[data-id="convey"] .comp img:nth-child(5){grid-column:8 / 13;margin-top:10vh}
+    .proj[data-id="convey"] .comp img:nth-child(6){grid-column:1 / 9;margin-top:2vh}
   }
   /* Orilla (3ª) — la 4ª foto (AL6A9590) pequeña */
-  .proj:nth-child(3) .comp img:nth-child(4){max-height:30vh;max-width:21%}
+  .proj[data-id="orilla"] .comp img:nth-child(4){max-height:30vh;max-width:21%}
   /* computador: todos los proyectos abren hacia los costados como Convey me —
      la misma retícula de 12 columnas y el mismo zigzag; cada foto conserva su proporción
      (las verticales se limitan en alto y se alinean hacia su lado) */
@@ -175,6 +175,10 @@
     body #gallery .proj[data-id="mecanica"] .comp img:nth-child(3){grid-column:9 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:38vh;margin-top:30vh}
     body #gallery .proj[data-id="mecanica"] .comp img:nth-child(4){grid-column:1 / 5;justify-self:start;width:auto;max-width:100%;height:auto;max-height:40vh;margin-top:6vh}
     body #gallery .proj[data-id="mecanica"] .comp img:nth-child(5){grid-column:7 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:78vh;margin-top:6vh}
+    body #gallery .proj[data-id="birdcall"] .comp img:nth-child(2){grid-column:1 / 8;justify-self:start;width:auto;max-width:100%;height:auto;max-height:64vh;margin-top:0vh}
+    body #gallery .proj[data-id="birdcall"] .comp img:nth-child(3){grid-column:9 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:38vh;margin-top:30vh}
+    body #gallery .proj[data-id="birdcall"] .comp img:nth-child(4){grid-column:1 / 5;justify-self:start;width:auto;max-width:100%;height:auto;max-height:40vh;margin-top:6vh}
+    body #gallery .proj[data-id="birdcall"] .comp img:nth-child(5){grid-column:7 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:78vh;margin-top:6vh}
     body #gallery .proj[data-id="tensiones"] .comp img:nth-child(2){grid-column:1 / 8;justify-self:start;width:auto;max-width:100%;height:auto;max-height:72vh;margin-top:0vh}
     body #gallery .proj[data-id="tensiones"] .comp img:nth-child(3){grid-column:10 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:32vh;margin-top:34vh}
     body #gallery .proj[data-id="tensiones"] .comp img:nth-child(4){grid-column:6 / 13;justify-self:end;width:auto;max-width:100%;height:auto;max-height:60vh;margin-top:4vh}
@@ -210,9 +214,9 @@
     .proj:first-child{padding-top:42vh}
     .proj .comp{gap:3vh 0}
     .proj .comp img{width:100% !important;max-width:100% !important;height:auto !important;max-height:none !important;margin-top:0 !important;object-fit:contain}
-    .proj:nth-child(1) .comp img:nth-child(1){width:100% !important;max-width:100% !important;max-height:none !important}
-    .proj:nth-child(2) .comp img,.proj:nth-child(3) .comp img,.proj:nth-child(5) .comp img{width:100% !important;max-width:100% !important;max-height:none !important}
-    .proj:nth-child(2) .comp img:nth-child(1),.proj:nth-child(3) .comp img:nth-child(4),.proj:nth-child(5) .comp img:nth-child(1),.proj:nth-child(5) .comp img:nth-child(2),.proj:nth-child(5) .comp img:nth-child(3),.proj:nth-child(5) .comp img:nth-child(4),.proj:nth-child(5) .comp img:nth-child(5){width:100% !important;max-width:100% !important;max-height:none !important}
+    .proj[data-id="convey"] .comp img:nth-child(1){width:100% !important;max-width:100% !important;max-height:none !important}
+    .proj[data-id="reflejo"] .comp img,.proj[data-id="orilla"] .comp img,.proj[data-id="tensiones"] .comp img{width:100% !important;max-width:100% !important;max-height:none !important}
+    .proj[data-id="reflejo"] .comp img:nth-child(1),.proj[data-id="orilla"] .comp img:nth-child(4),.proj[data-id="tensiones"] .comp img:nth-child(1),.proj[data-id="tensiones"] .comp img:nth-child(2),.proj[data-id="tensiones"] .comp img:nth-child(3),.proj[data-id="tensiones"] .comp img:nth-child(4),.proj[data-id="tensiones"] .comp img:nth-child(5){width:100% !important;max-width:100% !important;max-height:none !important}
     .cap{top:30vh;top:max(30svh,calc(var(--finmenu,0px) + 22px))}   /* bien debajo de la franja superior: que nunca la corte */
     /* Safari en iPhone no mezcla bien el modo 'diferencia' mientras el título se desvanece
        (se veía blanco y cortado). En el teléfono el título es negro normal, y la copia blanca
@@ -304,6 +308,10 @@
       <div class="cap">Convey me · 2026</div>
       <div class="comp"><img src="assets/sofia-bernasconi-convey-me-1.jpg" alt="Convey me, instalación cinética y videoinstalación, arte y tecnología. Sofía Bernasconi: cercha de madera con un bucle de tela iluminado por una proyección de video en la oscuridad"><img src="assets/sofia-bernasconi-convey-me-2.jpg" alt="Convey me, arte chileno contemporáneo. Sofía Bernasconi: detalle de la tela en movimiento con la imagen proyectada de un cuerpo"><img src="assets/sofia-bernasconi-convey-me-3.jpg" alt="Convey me, videoarte y arte medial. Sofía Bernasconi: la estructura de madera inclinada con la tela proyectada, vista de frente"><img src="assets/sofia-bernasconi-convey-me-4.jpg" alt="Convey me, instalación de nuevos medios. Sofía Bernasconi: detalle del rodillo y la tela que avanza sobre el bastidor de madera"><img src="assets/sofia-bernasconi-convey-me-5.jpg" alt="Convey me, arte latinoamericano y tecnología. Sofía Bernasconi: la cinta de tela proyectada se eleva en la sala oscura"><img src="assets/sofia-bernasconi-convey-me-6.jpg" alt="Convey me, instalación cinética, arte medial chileno. Sofía Bernasconi: vista completa de la cercha de madera y la tela proyectada en la sala"></div>
     </section>
+    <section class="proj" data-id="birdcall">
+      <div class="cap">BirdCall · 2026</div>
+      <div class="comp"><img src="assets/birdcall/birdcall-winter-show-2.jpg" alt="Una mujer escucha por el auricular del fax, con el cable en espiral estirado hacia la máquina sobre el soporte de madera."><img src="assets/birdcall/birdcall-instalacion-2.jpg" alt="BirdCall instalada en una columna de acero negro en una galería: un fax beige sobre un soporte de madera bajo una lámpara, dos paneles impresos arriba y cientos de cartas de fax con dibujos de aves repartidas por el suelo."><img src="assets/birdcall/birdcall-fax-2.jpg" alt="Un fax beige con auricular imprime tiras de papel. La de arriba muestra el dibujo de un mosquitero bilistado."><img src="assets/birdcall/birdcall-winter-show-3.jpg" alt="Un hombre sostiene el auricular y mira hacia abajo mientras escucha, junto al fax y el panel de madera con las instrucciones."><img src="assets/birdcall/birdcall-laughing-dove-letter.jpg" alt="Una mano sostiene una impresión de fax con el dibujo de una tórtola senegalesa de India. Detrás, desenfocado, un fax beige."></div>
+    </section>
     <section class="proj" data-id="reflejo">
       <div class="cap"><span class="tes">Reflejo Abierto</span><span class="ten">Open Reflection<span class="orig"> (Reflejo Abierto)</span></span> · 2025</div>
       <div class="comp"><img src="assets/sofia-bernasconi-reflejo-abierto-2.jpg" alt="Reflejo Abierto, arte medial chileno. Sofía Bernasconi: detalle de una unión metálica del icosaedro con una cámara"><img src="assets/sofia-bernasconi-reflejo-abierto-1.jpg" alt="Reflejo Abierto, instalación interactiva de arte y tecnología. Sofía Bernasconi: icosaedro de madera y metal suspendido en una sala blanca, con cámaras y pantallas en los muros"><img src="assets/sofia-bernasconi-reflejo-abierto-3.jpg" alt="Reflejo Abierto, nuevos medios y video en vivo. Sofía Bernasconi: pantalla en el muro que transmite en vivo la imagen de una de las cámaras"><img src="assets/sofia-bernasconi-reflejo-abierto-4.jpg" alt="Reflejo Abierto, instalación interactiva, arte latinoamericano contemporáneo. Sofía Bernasconi: público dentro y alrededor del icosaedro de madera"></div>
@@ -394,14 +402,15 @@
   // Helpers de idioma (globales)
   function LNG(){var u=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('lang')}catch(e){}return s||u||'es';}
   function LHREF(href,l){l=l||LNG();if(!href||/^(https?:|mailto:|tel:|#)/i.test(href))return href;var hash='';var h=href.indexOf('#');if(h>=0){hash=href.slice(h);href=href.slice(0,h);}var base=href,qs='';var q=href.indexOf('?');if(q>=0){base=href.slice(0,q);qs=href.slice(q+1);}var pr=new URLSearchParams(qs);pr.set('lang',l);return base+'?'+pr.toString()+hash;}
+  function OBRA(id){ if(id==='birdcall') return (document.documentElement.getAttribute('data-lang')||LNG())==='en'?'birdcall.html':'birdcall-es.html'; return LHREF('obra-'+id+'.html'); }
   // Clic en una obra de la galería → abre su página
   document.addEventListener('click',function(e){
     if(!document.body.classList.contains('menu-on')) return;
     const c=e.target.closest('.cap');
-    if(c && c.dataset.id){ window.location.href=LHREF('obra-'+c.dataset.id+'.html'); return; }
+    if(c && c.dataset.id){ window.location.href=OBRA(c.dataset.id); return; }
     const s=e.target.closest('.proj'); if(!s) return;
     const id=s.getAttribute('data-id'); if(!id) return;
-    if(e.target.closest('.comp') || e.target.closest('.cap')){ window.location.href=LHREF('obra-'+id+'.html'); }
+    if(e.target.closest('.comp') || e.target.closest('.cap')){ window.location.href=OBRA(id); }
   });
   // Parallax sutil: la leyenda (nombre + año) desciende lentamente al scrollear, hasta que aparece la siguiente obra
   (function(){
