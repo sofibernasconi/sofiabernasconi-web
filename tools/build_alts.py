@@ -18,7 +18,7 @@ SITIO = 'https://sofiabernasconi.com'
 ALTS = {k: v for k, v in json.loads((RAIZ / 'tools' / 'alts.json').read_text('utf8')).items() if not k.startswith('_')}
 
 IMG = re.compile(r'<img\b[^>]*>')
-SRC = re.compile(r'\bsrc="assets/(?:birdcall/)?([^"/]+)"')  # birdcall photos live in a subfolder
+SRC = re.compile(r'\bsrc="assets/((?:birdcall/)?)([^"/]+)"')  # birdcall photos live in a subfolder
 ALT = re.compile(r'\balt="[^"]*"')
 
 
@@ -31,9 +31,9 @@ def poner_alts(txt, lang):
     def f(m):
         tag = m.group(0)
         s = SRC.search(tag)
-        if not s or s.group(1) not in ALTS:
+        if not s or s.group(2) not in ALTS:
             return tag
-        alt = 'alt="' + html.escape(ALTS[s.group(1)][lang], quote=True) + '"'
+        alt = 'alt="' + html.escape(ALTS[s.group(2)][lang], quote=True) + '"'
         return ALT.sub(alt, tag, 1) if ALT.search(tag) else tag.replace('<img', '<img ' + alt, 1)
     return IMG.sub(f, txt)
 
@@ -110,9 +110,9 @@ def main():
             return bloque
         fotos = []
         for s in SRC.finditer(f.read_text('utf8')):
-            n = s.group(1)
-            if n in ALTS and not n.startswith('logo_') and n not in fotos:
-                fotos.append(n)
+            n = s.group(2)
+            if n in ALTS and not n.startswith('logo_') and s.group(1) + n not in fotos:
+                fotos.append(s.group(1) + n)
         extra = ''.join(f'\n    <image:image><image:loc>{SITIO}/assets/{n}</image:loc></image:image>' for n in fotos)
         return bloque.replace('</url>', extra + '\n  </url>')
 
