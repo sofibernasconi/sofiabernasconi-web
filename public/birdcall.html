@@ -124,10 +124,12 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 .bc-grid{min-height:0}}
 .bc-empty .bc-art{border:1px dashed #C8C8C4}
 .bc-empty .bc-art span{font-family:'Space Mono',monospace;font-size:11.5px;color:#C82E24;text-align:center;padding:0 10px}
-.bc-photos{display:grid;grid-template-columns:3fr 4fr;grid-template-rows:auto auto;gap:clamp(12px,2vw,24px);padding:0 0 clamp(48px,7vw,96px)}
-.bc-photos img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
-.bc-photos img.bc-tall{grid-row:1/3;aspect-ratio:auto;height:0;min-height:100%}
-@media(max-width:700px){.bc-photos{grid-template-columns:1fr}.bc-photos img.bc-tall{grid-row:auto;height:auto;min-height:0}}
+.bc-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);padding:0 0 clamp(48px,7vw,96px)}
+.bc-photos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.bc-side img.bc-tall{aspect-ratio:auto;height:auto}
+.bc-wide{margin:0;padding:0 0 clamp(48px,7vw,96px)}
+.bc-wide img{display:block;width:100%;height:auto}
+@media(max-width:700px){.bc-photos{grid-template-columns:1fr}}
 .bc-credits{align-items:center}
 .bc-credits>img{flex:1 1 300px;min-width:0;width:100%;max-width:440px;aspect-ratio:2/3;object-fit:cover}
 .bc-crs{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px;font-family:'Space Mono',monospace;font-size:13px;line-height:1.7}
@@ -174,7 +176,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 </figure>
 
 <section class="bc-sec bc-about">
-<div class="bc-side"><div class="bc-k">About</div><img src="/assets/birdcall/birdcall-fax.jpg" alt="A beige fax machine with a phone handset prints paper slips. The top one shows a drawing of a Yellow-browed Warbler."></div>
+<div class="bc-side"><div class="bc-k">About</div><img class="bc-tall" src="/assets/birdcall/birdcall-instalacion.jpg" alt="BirdCall installed on a black steel column in a gallery: a beige fax on a wooden shelf under a lamp, two printed panels above, and hundreds of fax letters with bird drawings spread across the floor."></div>
 <div class="bc-body">
 <p>Somewhere the sun is coming up, and a bird is singing. It happens every morning, whether or not anyone is paying attention.</p>
 <p>BirdCall lets one of those songs through. An old fax machine rings. If you pick up, you hear the bird live, once, and then it's gone. Either way, the fax prints a letter with the bird's portrait, its name, the place and its local time. The song disappears and the paper stays.</p>
@@ -188,7 +190,7 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
 </div>
 </section>
 
-<div class="bc-photos"><img class="bc-tall" loading="lazy" src="/assets/birdcall/birdcall-instalacion.jpg" alt="BirdCall installed on a black steel column in a gallery: a beige fax on a wooden shelf under a lamp, two printed panels above, and hundreds of fax letters with bird drawings spread across the floor."><img src="/assets/birdcall/birdcall-fax-frente.jpg" loading="lazy" alt="A beige Brother fax machine and a small blue box sit on a wooden shelf bolted to a black steel column."><img src="/assets/birdcall/birdcall-fax-detalle.jpg" loading="lazy" alt="Close view of the beige fax machine, its coiled handset cord hanging over the edge of the wooden shelf."></div>
+<div class="bc-photos"><img src="/assets/birdcall/birdcall-fax-frente.jpg" loading="lazy" alt="A beige Brother fax machine and a small blue box sit on a wooden shelf bolted to a black steel column."><img src="/assets/birdcall/birdcall-fax-detalle.jpg" loading="lazy" alt="Close view of the beige fax machine, its coiled handset cord hanging over the edge of the wooden shelf."></div>
 
 <section class="bc-sec">
 <div class="bc-side"><div class="bc-k">How to use</div></div>
@@ -234,6 +236,8 @@ main.bc{max-width:none;margin:0;padding:0;color:#1A1A18;font-family:'EB Garamond
   window.addEventListener('load',eq);
 })();
 </script>
+
+<figure class="bc-wide"><img loading="lazy" src="/assets/birdcall/birdcall-fax.jpg" alt="A beige fax machine with a phone handset prints paper slips. The top one shows a drawing of a Yellow-browed Warbler."></figure>
 
 <section class="bc-sec bc-credits">
 <img src="/assets/birdcall/birdcall-laughing-dove-letter.jpg" loading="lazy" alt="A hand holds a fax printout with a drawing of a Laughing Dove from India. A beige fax machine is blurred in the back.">
